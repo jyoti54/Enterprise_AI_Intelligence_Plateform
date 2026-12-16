@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 import structlog
 from fastapi import FastAPI
 
+from telecom_ai.api.routes import router
 from telecom_ai.core.config import settings
 from telecom_ai.core.logging import configure_logging
 
@@ -26,6 +27,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.include_router(router)
 
 @app.get("/")
 async def root():

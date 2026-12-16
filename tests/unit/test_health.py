@@ -1,8 +1,6 @@
-
 from fastapi.testclient import TestClient
 
 from telecom_ai.api.main import app
-
 
 client = TestClient(app)
 

@@ -1,6 +1,6 @@
-
 from functools import lru_cache
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -9,8 +9,9 @@ class Settings(BaseSettings):
     app_env: str = "development"
     debug: bool = True
 
-    azure_foundry_endpoint: str | None = None
-    azure_foundry_model_deployment: str | None = None
+    foundry_endpoint: str = ""
+    foundry_deployment: str = ""
+    foundry_api_key: SecretStr = SecretStr("")
 
     model_config = SettingsConfigDict(
         env_file=".env",
