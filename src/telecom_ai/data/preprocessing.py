@@ -3,7 +3,6 @@ from pathlib import Path
 
 import pandas as pd
 
-
 DATASET_PATH = Path("data/raw/ibm/telco_customer_churn.csv")
 
 
@@ -15,8 +14,7 @@ def load_and_clean_data(
     df = pd.read_csv(dataset_path)
 
     # Convert whitespace-only values to missing values.
-    df["TotalCharges"] = df["TotalCharges"].replace(r"^\s*$", pd.NA, regex=True)
-
+    df["TotalCharges"] = df["TotalCharges"].str.strip().replace("", None)
     # Convert TotalCharges from string to numeric.
     df["TotalCharges"] = pd.to_numeric(
         df["TotalCharges"],
