@@ -4,14 +4,16 @@ from sklearn.metrics import (
     average_precision_score,
     classification_report,
     confusion_matrix,
+    precision_recall_fscore_support,
     roc_auc_score,
 )
 from sklearn.model_selection import train_test_split
 
 from telecom_ai.data.preprocessing import load_and_clean_data
+from telecom_ai.ml.artifacts import save_model
 from telecom_ai.ml.features import prepare_features
 from telecom_ai.ml.model import build_churn_model
-from sklearn.metrics import precision_recall_fscore_support
+
 
 def main() -> None:
     # 1. Load and clean the dataset.
@@ -90,7 +92,7 @@ def main() -> None:
             zero_division=0,
         )
 
-        tn, fp, fn, tp = confusion_matrix(
+        _tn, fp, fn, _tp = confusion_matrix(
             y_test,
             threshold_predictions,
             labels=[0, 1],
@@ -104,6 +106,11 @@ def main() -> None:
             f"{fp:<12}"
             f"{fn:<12}"
         )
+        
+    save_model(model)
+
+    print("\n========== MODEL ARTIFACT ==========")
+    print("Model saved successfully.")
 
 if __name__ == "__main__":
     main()
