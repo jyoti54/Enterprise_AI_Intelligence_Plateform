@@ -15,6 +15,31 @@ async def churn_analysis_node(
 ) -> dict[str, Any]:
     """Analyze churn risk using the trained ML pipeline."""
 
+    region = state["region"]
+
+    if region is not None:
+        logger.warning(
+            "regional_churn_analysis_unavailable",
+            region=region,
+        )
+
+        return {
+            "analysis_results": [
+                (
+                    f"Regional churn analysis for {region} cannot be "
+                    "performed because the current dataset does not "
+                    "contain regional information."
+                ),
+            ],
+            "evidence": [
+                (
+                    "The IBM Telco Customer Churn benchmark does not "
+                    "contain a region column."
+                ),
+            ],
+            "status": "failed",
+        }
+
     df = load_and_clean_data()
     features, _, _ = prepare_features(df)
 

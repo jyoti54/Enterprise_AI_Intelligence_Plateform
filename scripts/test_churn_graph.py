@@ -8,7 +8,7 @@ async def main() -> None:
     graph = build_telecom_graph()
 
     initial_state: TelecomState = {
-        "request": "Analyze customer churn risk across the dataset.",
+        "request": "Analyze customer churn risk in North.",
         "region": None,
         "intent": "unknown",
         "analysis_results": [],
