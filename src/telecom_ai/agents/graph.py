@@ -4,6 +4,7 @@ from typing import Any, Literal
 import structlog
 from langgraph.graph import END, START, StateGraph
 
+from telecom_ai.agents.churn import churn_analysis_node
 from telecom_ai.agents.state import TelecomState
 from telecom_ai.agents.supervisor import supervisor_node
 
@@ -15,7 +16,7 @@ def route_by_intent(
 ) -> Literal[
     "churn_analysis",
     "network_analysis",
-    "policy_search",
+    "policy_search", 
     "comprehensive_analysis",
     "unknown",
 ]:
@@ -68,7 +69,7 @@ def build_telecom_graph():
 
     workflow.add_node(
         "churn_analysis",
-        workflow_placeholder_node,
+        churn_analysis_node,
     )
 
     workflow.add_node(
